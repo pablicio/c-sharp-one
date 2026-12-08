@@ -1,4 +1,4 @@
-# C# One — Volume 2 · .NET de verdade
+# C# One · volume 2
 
 <p align="center">
   <a href="../../README.md"><img src="https://img.shields.io/badge/PT-Português-009739?style=for-the-badge" alt="Português"></a>
@@ -6,59 +6,38 @@
   <a href="../../en/README.md"><img src="https://img.shields.io/badge/EN-English-6b7280?style=for-the-badge" alt="English"></a>
 </p>
 
-
 <p align="center">
-  <a href="https://www.pensarbem.com.br/c-sharp-one-v2">
-    <img src="../../docs/covers/c-sharp-one-v2.png" alt="Capa do livro C# One Volume 2 · .NET de verdade, Editora Pensar Bem" width="260">
-  </a>
+  <a href="https://www.pensarbem.com.br/c-sharp-one-v2"><img src="../../docs/covers/c-sharp-one-v2.png" alt="Capa C# One volume 2" width="220"></a>
 </p>
-
 
 <p align="center">
   [![Prévia e compra](https://img.shields.io/badge/Pensar_Bem-prévia_e_compra-009739?style=for-the-badge)](https://www.pensarbem.com.br/c-sharp-one-v2)
 </p>
 
-Código-fonte oficial para acompanhar o livro **C# One: Volume 2 · .NET de verdade**. Exemplos por capítulo, ambiente Docker e o projeto que o livro constrói. O e-book (PDF/EPUB) fica em [https://www.pensarbem.com.br/c-sharp-one-v2](https://www.pensarbem.com.br/c-sharp-one-v2).
+A prefeitura vira API. `prefeitura/` é o sistema; `estados/` guarda o recorte de cada capítulo. EF Core sobre o SQL que você já sabe escrever à mão.
 
-A plataforma da Prefeitura de Nova Esperança, da primeira requisição HTTP ao lançamento de 1º de junho: ASP.NET Core, injeção de dependência, configuração, logs, EF Core com PostgreSQL, migrations, DTOs, validação, async, erros padronizados, autenticação, testes, arquitetura, Docker e CI. O segundo volume de C# One.
-
-## Como executar
-
-Abra esta pasta no terminal. Com o Docker instalado e aberto:
-
-```bash
-cd prefeitura
-copy .env.exemplo .env   # PowerShell: Copy-Item .env.exemplo .env
-# preencha SENHA_DO_BANCO, CHAVE_DOS_TOKENS e CHAVE_DO_SMS
-docker compose up -d
-dotnet test
+```mermaid
+flowchart LR
+  HTTP[HTTP] --> API[ASP.NET Core]
+  API --> EF[EF Core]
+  EF --> PG[(PostgreSQL)]
 ```
 
-No PowerShell o volume é `"${PWD}:/projeto"`.
 
-Cada capítulo do livro tem uma pasta em `capitulos/` (ou o equivalente deste volume). Entre na pasta do capítulo que está lendo e rode o arquivo. O primeiro é:
+## Como acompanhar o livro
 
-`capitulos/`
+O e-book ensina; esta pasta deixa o programa rodando. Entre em `.`, construa a imagem e abra um terminal nela. Cada capítulo do livro tem uma pasta de exemplos — a versão do arquivo **naquele ponto da história**, não a versão final.
 
-## O que tem neste volume
+```bash
+cd .
+docker build -t livro .
+docker run --rm -it -v "${PWD}:/projeto" livro bash
+```
 
-- `capitulos/` — um arquivo por exemplo, na ordem do livro
-- `Dockerfile` — versões fixadas para repetir a saída da página
-- projeto final, quando o volume fecha um sistema (`projeto-final/`, `projeto/` ou equivalente)
-
-### Arquivos por capítulo
-
-Os exemplos deste volume estão nas pastas de projeto listadas acima.
+No PowerShell o volume é `"${PWD}:/projeto"`. O projeto final, quando existe, é o sistema inteiro no estado do último capítulo — útil para ver o desenho completo depois de ter construído as peças.
 
 
-Se um arquivo aparece em mais de um capítulo, a pasta de cada capítulo guarda a versão daquele ponto do livro.
+## Com quem este livro conversa
 
-## Comprar o livro
-
-- Página e prévia: [https://www.pensarbem.com.br/c-sharp-one-v2](https://www.pensarbem.com.br/c-sharp-one-v2)
-- Catálogo de tecnologia: [https://www.pensarbem.com.br/tecnologia](https://www.pensarbem.com.br/tecnologia)
-
-
-Série completa: [README da série](../../README.md).
-
-Fonte: Editora Pensar Bem · https://www.pensarbem.com.br
+- **[Volume 1](../v1/)** — o domínio que esta API serve
+- **[SQL One](../../../sql-one/)** — o SQL por trás do EF Core
